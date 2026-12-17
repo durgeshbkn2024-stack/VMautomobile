@@ -132,43 +132,43 @@ export default function PromoAndLocation({ onOpenBooking, onInquirySaved }) {
       {/* Visit Our Workshop, Map & Quick Enquiry Form */}
       <section id="workshop" className="pb-16 pt-4">
         <div className="mx-auto max-w-7xl space-y-6 px-4 sm:px-6 lg:px-8">
-          <div className="grid gap-6 overflow-hidden rounded-3xl border border-slate-200 bg-white p-6 shadow-card sm:p-8 lg:grid-cols-12">
+          <div className="grid gap-6 overflow-hidden rounded-3xl border border-slate-200 bg-white p-6 shadow-card dark:border-slate-800 dark:bg-slate-900 sm:p-8 lg:grid-cols-12">
             <div className="flex min-w-0 flex-col justify-between lg:col-span-6">
               <div>
-                <span className="text-xs font-bold tracking-wider text-[#1652E8] uppercase">
+                <span className="text-xs font-bold tracking-wider text-[#1652E8] uppercase dark:text-blue-400">
                   Visit Our Bikaner Workshop
                 </span>
-                <h2 className="mt-1 font-display text-2xl font-extrabold text-slate-900 sm:text-3xl">
+                <h2 className="mt-1 font-display text-2xl font-extrabold text-slate-900 dark:text-white sm:text-3xl">
                   VM Automobile — Jaipur Road
                 </h2>
-                <p className="mt-2 text-sm text-slate-600">
+                <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">
                   Conveniently located right opposite Vaishno Dham Mandir on Jaipur Road with spacious drive-in service bays, dedicated paint booth, and customer waiting lounge.
                 </p>
 
                 <div className="mt-6 space-y-4">
                   <div className="flex items-start gap-3.5">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-[#1652E8]">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-[#1652E8] dark:bg-blue-950/80 dark:text-blue-400">
                       <MapPin className="h-5 w-5" />
                     </div>
                     <div>
                       <div className="text-xs font-bold text-slate-400 uppercase">Workshop Address</div>
-                      <div className="text-sm font-semibold text-slate-900">
+                      <div className="text-sm font-semibold text-slate-900 dark:text-slate-100">
                         {BUSINESS_INFO.address}
                       </div>
                     </div>
                   </div>
 
                   <div className="flex items-start gap-3.5">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-[#1652E8]">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-[#1652E8] dark:bg-blue-950/80 dark:text-blue-400">
                       <Phone className="h-5 w-5" />
                     </div>
                     <div>
                       <div className="text-xs font-bold text-slate-400 uppercase">Phone &amp; Helpline</div>
-                      <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm font-bold text-slate-900">
-                        <a href={`tel:${BUSINESS_INFO.phonePrimary}`} className="hover:text-[#1652E8]">
+                      <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm font-bold text-slate-900 dark:text-slate-100">
+                        <a href={`tel:${BUSINESS_INFO.phonePrimary}`} className="hover:text-[#1652E8] dark:hover:text-blue-400">
                           +91 {BUSINESS_INFO.phonePrimary}
                         </a>
-                        <a href={`tel:${BUSINESS_INFO.phoneSecondary}`} className="hover:text-[#1652E8]">
+                        <a href={`tel:${BUSINESS_INFO.phoneSecondary}`} className="hover:text-[#1652E8] dark:hover:text-blue-400">
                           +91 {BUSINESS_INFO.phoneSecondary}
                         </a>
                       </div>
@@ -176,14 +176,14 @@ export default function PromoAndLocation({ onOpenBooking, onInquirySaved }) {
                   </div>
 
                   <div className="flex items-start gap-3.5">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-[#1652E8]">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-[#1652E8] dark:bg-blue-950/80 dark:text-blue-400">
                       <Mail className="h-5 w-5" />
                     </div>
                     <div>
                       <div className="text-xs font-bold text-slate-400 uppercase">Email</div>
                       <a
                         href={`mailto:${BUSINESS_INFO.email}`}
-                        className="text-sm font-semibold text-slate-900 hover:text-[#1652E8]"
+                        className="text-sm font-semibold text-slate-900 hover:text-[#1652E8] dark:text-slate-100 dark:hover:text-blue-400"
                       >
                         {BUSINESS_INFO.email}
                       </a>
@@ -191,12 +191,12 @@ export default function PromoAndLocation({ onOpenBooking, onInquirySaved }) {
                   </div>
 
                   <div className="flex items-start gap-3.5">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600 dark:bg-emerald-950/80 dark:text-emerald-400">
                       <Clock className="h-5 w-5" />
                     </div>
                     <div>
                       <div className="text-xs font-bold text-slate-400 uppercase">Working Hours</div>
-                      <div className="text-sm font-semibold text-slate-900">{BUSINESS_INFO.hours}</div>
+                      <div className="text-sm font-semibold text-slate-900 dark:text-slate-100">{BUSINESS_INFO.hours}</div>
                     </div>
                   </div>
                 </div>
@@ -207,7 +207,7 @@ export default function PromoAndLocation({ onOpenBooking, onInquirySaved }) {
                   href={BUSINESS_INFO.mapUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-xl bg-slate-900 px-5 py-3 text-xs font-bold text-white transition hover:bg-slate-800 sm:text-sm"
+                  className="inline-flex items-center gap-2 rounded-xl bg-slate-900 px-5 py-3 text-xs font-bold text-white transition hover:bg-slate-800 dark:bg-slate-800 dark:hover:bg-slate-700 sm:text-sm"
                 >
                   <MapPin className="h-4 w-4" />
                   Get Google Maps Directions
@@ -226,7 +226,7 @@ export default function PromoAndLocation({ onOpenBooking, onInquirySaved }) {
             </div>
 
             {/* Map Embed Card */}
-            <div className="relative min-h-[300px] min-w-0 overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 lg:col-span-6">
+            <div className="relative min-h-[300px] min-w-0 overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 dark:border-slate-800 dark:bg-slate-800 lg:col-span-6">
               <iframe
                 title="VM Automobile Location - Opp Vaishno Dham Mandir Jaipur Road Bikaner"
                 src="https://www.google.com/maps?q=Vaishno+Dham+Mandir+Jaipur+Road+Bikaner+334001&output=embed"
@@ -238,30 +238,30 @@ export default function PromoAndLocation({ onOpenBooking, onInquirySaved }) {
           </div>
 
           {/* Inline Quick Workshop Enquiry Form (Saves directly to Supabase) */}
-          <div className="rounded-3xl border border-slate-200 bg-slate-50/70 p-6 shadow-2xs sm:p-8">
+          <div className="rounded-3xl border border-slate-200 bg-slate-50/70 p-6 shadow-2xs dark:border-slate-800 dark:bg-slate-900/90 sm:p-8">
             <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
               <div>
-                <span className="text-xs font-bold tracking-wider text-[#1652E8] uppercase">
+                <span className="text-xs font-bold tracking-wider text-[#1652E8] uppercase dark:text-blue-400">
                   Direct Workshop Callback
                 </span>
-                <h3 className="mt-1 font-display text-xl font-extrabold text-slate-900 sm:text-2xl">
+                <h3 className="mt-1 font-display text-xl font-extrabold text-slate-900 dark:text-white sm:text-2xl">
                   Request an Instant Callback or Insurance Claim Enquiry
                 </h3>
               </div>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-slate-500 dark:text-slate-400">
                 Saved securely for our Jaipur Road service advisor to call you back.
               </p>
             </div>
 
             {submittedRef ? (
-              <div className="mt-5 flex flex-col items-start justify-between gap-4 rounded-2xl border border-emerald-200 bg-emerald-50 p-5 sm:flex-row sm:items-center">
+              <div className="mt-5 flex flex-col items-start justify-between gap-4 rounded-2xl border border-emerald-200 bg-emerald-50 p-5 dark:border-emerald-800 dark:bg-emerald-950/60 sm:flex-row sm:items-center">
                 <div className="flex items-start gap-3">
-                  <CheckCircle2 className="mt-0.5 h-6 w-6 shrink-0 text-emerald-600" />
+                  <CheckCircle2 className="mt-0.5 h-6 w-6 shrink-0 text-emerald-600 dark:text-emerald-400" />
                   <div>
-                    <div className="font-display text-base font-bold text-slate-900">
+                    <div className="font-display text-base font-bold text-slate-900 dark:text-white">
                       Enquiry Saved! Reference: {submittedRef}
                     </div>
-                    <p className="mt-0.5 text-xs text-slate-600">
+                    <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-300">
                       Our service advisor at VM Automobile Bikaner has received your request and will contact you shortly.
                     </p>
                   </div>
@@ -269,7 +269,7 @@ export default function PromoAndLocation({ onOpenBooking, onInquirySaved }) {
                 <button
                   type="button"
                   onClick={() => setSubmittedRef('')}
-                  className="shrink-0 rounded-xl bg-white px-4 py-2 text-xs font-bold text-emerald-700 ring-1 ring-emerald-200 hover:bg-emerald-100"
+                  className="shrink-0 rounded-xl bg-white px-4 py-2 text-xs font-bold text-emerald-700 ring-1 ring-emerald-200 hover:bg-emerald-100 dark:bg-slate-800 dark:text-emerald-300 dark:ring-emerald-700"
                 >
                   Send Another
                 </button>
@@ -281,19 +281,19 @@ export default function PromoAndLocation({ onOpenBooking, onInquirySaved }) {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Your Name *"
-                  className="rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 outline-hidden focus:border-[#1652E8]"
+                  className="rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 outline-hidden focus:border-[#1652E8] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:placeholder:text-slate-400"
                 />
                 <input
                   type="tel"
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder="Mobile Number (10 digits) *"
-                  className="rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 outline-hidden focus:border-[#1652E8]"
+                  className="rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 outline-hidden focus:border-[#1652E8] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:placeholder:text-slate-400"
                 />
                 <select
                   value={brand}
                   onChange={(e) => setBrand(e.target.value)}
-                  className="rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm font-medium text-slate-800 outline-hidden focus:border-[#1652E8]"
+                  className="rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm font-medium text-slate-800 outline-hidden focus:border-[#1652E8] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
                 >
                   {CAR_BRANDS.map((b) => (
                     <option key={b.name} value={b.name}>
@@ -304,7 +304,7 @@ export default function PromoAndLocation({ onOpenBooking, onInquirySaved }) {
                 <select
                   value={serviceId}
                   onChange={(e) => setServiceId(e.target.value)}
-                  className="rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm font-medium text-slate-800 outline-hidden focus:border-[#1652E8]"
+                  className="rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm font-medium text-slate-800 outline-hidden focus:border-[#1652E8] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
                 >
                   {SERVICES.map((s) => (
                     <option key={s.id} value={s.id}>
@@ -315,7 +315,7 @@ export default function PromoAndLocation({ onOpenBooking, onInquirySaved }) {
                 <select
                   value={claimMode}
                   onChange={(e) => setClaimMode(e.target.value)}
-                  className="rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm font-medium text-slate-800 outline-hidden focus:border-[#1652E8]"
+                  className="rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm font-medium text-slate-800 outline-hidden focus:border-[#1652E8] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
                 >
                   <option value="self">Standard Enquiry</option>
                   <option value="insurance">Through Insurance Claim</option>
@@ -333,10 +333,10 @@ export default function PromoAndLocation({ onOpenBooking, onInquirySaved }) {
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
                   placeholder="Optional note (e.g. car model, issue, or preferred callback time)"
-                  className="rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs text-slate-800 outline-hidden focus:border-[#1652E8] sm:col-span-2 lg:col-span-6"
+                  className="rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs text-slate-800 outline-hidden focus:border-[#1652E8] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:placeholder:text-slate-400 sm:col-span-2 lg:col-span-6"
                 />
                 {error && (
-                  <p className="text-xs font-semibold text-red-600 sm:col-span-2 lg:col-span-6">
+                  <p className="text-xs font-semibold text-red-600 dark:text-red-400 sm:col-span-2 lg:col-span-6">
                     {error}
                   </p>
                 )}

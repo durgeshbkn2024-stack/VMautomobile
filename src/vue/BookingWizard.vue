@@ -202,29 +202,29 @@ const mailtoBookingUrl = computed(() => {
   <Teleport to="body">
     <div
       v-if="isOpen"
-      class="fixed inset-0 z-50 flex items-end justify-center bg-slate-900/60 backdrop-blur-xs sm:items-center sm:p-4"
+      class="fixed inset-0 z-50 flex items-end justify-center bg-slate-900/60 backdrop-blur-xs dark:bg-black/75 sm:items-center sm:p-4"
       @click.self="closeModal"
     >
       <div
-        class="relative flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-t-3xl bg-white shadow-2xl sm:rounded-3xl"
+        class="relative flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-t-3xl bg-white shadow-2xl dark:border dark:border-slate-800 dark:bg-slate-900 sm:rounded-3xl"
       >
         <!-- Top Header -->
-        <div class="flex items-center justify-between border-b border-slate-100 bg-slate-50/80 px-5 py-4 sm:px-7">
+        <div class="flex items-center justify-between border-b border-slate-100 bg-slate-50/80 px-5 py-4 dark:border-slate-800 dark:bg-slate-950/70 sm:px-7">
           <div>
             <div class="flex items-center gap-2">
-              <span class="inline-flex items-center rounded-full bg-blue-100 px-2.5 py-0.5 text-[11px] font-semibold text-blue-700">
+              <span class="inline-flex items-center rounded-full bg-blue-100 px-2.5 py-0.5 text-[11px] font-semibold text-blue-700 dark:bg-blue-950 dark:text-blue-300">
                 Vue 3 Service Enquiry &amp; Slot Reservation
               </span>
-              <span class="text-xs text-slate-500">Jaipur Road, Bikaner</span>
+              <span class="text-xs text-slate-500 dark:text-slate-400">Jaipur Road, Bikaner</span>
             </div>
-            <h3 class="mt-1 font-display text-lg font-bold text-slate-900 sm:text-xl">
+            <h3 class="mt-1 font-display text-lg font-bold text-slate-900 dark:text-white sm:text-xl">
               {{ confirmedBooking ? 'Enquiry & Slot Reserved!' : 'Service Enquiry & Workshop Reservation' }}
             </h3>
           </div>
           <button
             type="button"
             @click="closeModal"
-            class="flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-600 transition hover:bg-slate-100 hover:text-slate-900"
+            class="flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-600 transition hover:bg-slate-100 hover:text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 dark:hover:text-white"
             aria-label="Close booking modal"
           >
             ✕
@@ -234,47 +234,47 @@ const mailtoBookingUrl = computed(() => {
         <!-- Confirmed State -->
         <div v-if="confirmedBooking" class="overflow-y-auto p-6 sm:p-8">
           <div class="mx-auto max-w-xl text-center">
-            <div class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-emerald-50 text-3xl text-emerald-600 ring-1 ring-emerald-200">
+            <div class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-emerald-50 text-3xl text-emerald-600 ring-1 ring-emerald-200 dark:bg-emerald-950 dark:text-emerald-400 dark:ring-emerald-800">
               ✓
             </div>
-            <p class="text-xs font-semibold tracking-wider text-emerald-600 uppercase">
+            <p class="text-xs font-semibold tracking-wider text-emerald-600 uppercase dark:text-emerald-400">
               {{ cloudSaved ? 'Saved to Workshop System & Slot Logged' : 'Enquiry & Slot Logged' }}
             </p>
-            <h4 class="mt-1 font-display text-2xl font-extrabold text-slate-900">
+            <h4 class="mt-1 font-display text-2xl font-extrabold text-slate-900 dark:text-white">
               Reference ID: {{ confirmedBooking.id }}
             </h4>
-            <p class="mt-2 text-sm text-slate-600">
+            <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">
               Thank you, <strong>{{ confirmedBooking.customerName }}</strong>! Your service enquiry for
               <strong>{{ confirmedBooking.carBrand }} {{ confirmedBooking.carModel }}</strong> is scheduled for
               <strong>{{ confirmedBooking.preferredDate }}</strong> at <strong>{{ confirmedBooking.preferredSlot }}</strong>.
             </p>
 
-            <div class="mt-6 rounded-2xl border border-slate-200 bg-slate-50 p-4 text-left text-sm">
-              <div class="flex items-center justify-between border-b border-slate-200 pb-2.5">
-                <span class="font-medium text-slate-600">Workshop Location</span>
-                <span class="text-right font-semibold text-slate-900">{{ BUSINESS_INFO.shortAddress }}</span>
+            <div class="mt-6 rounded-2xl border border-slate-200 bg-slate-50 p-4 text-left text-sm dark:border-slate-800 dark:bg-slate-800/60">
+              <div class="flex items-center justify-between border-b border-slate-200 pb-2.5 dark:border-slate-700">
+                <span class="font-medium text-slate-600 dark:text-slate-400">Workshop Location</span>
+                <span class="text-right font-semibold text-slate-900 dark:text-white">{{ BUSINESS_INFO.shortAddress }}</span>
               </div>
               <div class="mt-2.5 space-y-1.5">
                 <div
                   v-for="srv in confirmedBooking.services"
                   :key="srv.id"
-                  class="flex items-center justify-between text-slate-700"
+                  class="flex items-center justify-between text-slate-700 dark:text-slate-200"
                 >
                   <span>{{ srv.name }}</span>
-                  <span class="rounded bg-blue-50 px-2 py-0.5 text-xs font-semibold text-blue-700">On Enquiry</span>
+                  <span class="rounded bg-blue-50 px-2 py-0.5 text-xs font-semibold text-blue-700 dark:bg-blue-950 dark:text-blue-300">On Enquiry</span>
                 </div>
                 <div
                   v-for="addon in confirmedBooking.addons"
                   :key="addon.id"
-                  class="flex items-center justify-between text-slate-700"
+                  class="flex items-center justify-between text-slate-700 dark:text-slate-200"
                 >
                   <span>+ {{ addon.name }}</span>
-                  <span class="rounded bg-blue-50 px-2 py-0.5 text-xs font-semibold text-blue-700">On Enquiry</span>
+                  <span class="rounded bg-blue-50 px-2 py-0.5 text-xs font-semibold text-blue-700 dark:bg-blue-950 dark:text-blue-300">On Enquiry</span>
                 </div>
               </div>
-              <div class="mt-3 flex items-center justify-between border-t border-slate-200 pt-2.5 text-sm font-bold text-slate-900">
+              <div class="mt-3 flex items-center justify-between border-t border-slate-200 pt-2.5 text-sm font-bold text-slate-900 dark:border-slate-700 dark:text-white">
                 <span>Pricing &amp; Estimate</span>
-                <span class="text-blue-600">Shared on Enquiry</span>
+                <span class="text-blue-600 dark:text-blue-400">Shared on Enquiry</span>
               </div>
             </div>
 
@@ -289,7 +289,7 @@ const mailtoBookingUrl = computed(() => {
               </a>
               <a
                 :href="mailtoBookingUrl"
-                class="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-5 py-3 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
+                class="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-5 py-3 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
               >
                 Email Copy
               </a>
@@ -297,7 +297,7 @@ const mailtoBookingUrl = computed(() => {
             <button
               type="button"
               @click="closeModal"
-              class="mt-4 text-xs font-semibold text-blue-600 hover:underline"
+              class="mt-4 text-xs font-semibold text-blue-600 hover:underline dark:text-blue-400"
             >
               Return to VM Automobile
             </button>
@@ -310,7 +310,7 @@ const mailtoBookingUrl = computed(() => {
           <div class="space-y-6 p-5 sm:p-7 lg:col-span-7">
             <!-- Step 1: Services -->
             <div>
-              <label class="mb-2.5 block text-xs font-bold tracking-wider text-slate-500 uppercase">
+              <label class="mb-2.5 block text-xs font-bold tracking-wider text-slate-500 uppercase dark:text-slate-400">
                 1. Select Required Services
               </label>
               <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
@@ -322,22 +322,22 @@ const mailtoBookingUrl = computed(() => {
                   :class="[
                     'flex items-center justify-between rounded-xl border px-3.5 py-2.5 text-left transition',
                     selectedServiceIds.includes(srv.id)
-                      ? 'border-blue-600 bg-blue-50/70 ring-1 ring-blue-600'
-                      : 'border-slate-200 bg-white hover:border-slate-300'
+                      ? 'border-blue-600 bg-blue-50/70 ring-1 ring-blue-600 dark:bg-blue-950/40'
+                      : 'border-slate-200 bg-white hover:border-slate-300 dark:border-slate-700 dark:bg-slate-800/60 dark:hover:border-slate-600'
                   ]"
                 >
                   <div class="min-w-0 pr-2">
-                    <div class="truncate text-sm font-semibold text-slate-900">{{ srv.shortName }}</div>
-                    <div class="text-xs text-slate-500">{{ srv.duration }}</div>
+                    <div class="truncate text-sm font-semibold text-slate-900 dark:text-white">{{ srv.shortName }}</div>
+                    <div class="text-xs text-slate-500 dark:text-slate-400">{{ srv.duration }}</div>
                   </div>
                   <div class="shrink-0 text-right">
-                    <div class="text-[11px] font-bold text-blue-600">Enquiry</div>
+                    <div class="text-[11px] font-bold text-blue-600 dark:text-blue-400">Enquiry</div>
                     <div
                       class="mt-0.5 inline-block h-4 w-4 rounded-full text-center text-[10px] leading-4 font-bold"
                       :class="
                         selectedServiceIds.includes(srv.id)
                           ? 'bg-blue-600 text-white'
-                          : 'border border-slate-300 text-transparent'
+                          : 'border border-slate-300 text-transparent dark:border-slate-600'
                       "
                     >
                       ✓
@@ -348,10 +348,10 @@ const mailtoBookingUrl = computed(() => {
             </div>
 
             <!-- Selected Upgrade Addons -->
-            <div v-if="selectedAddons.length > 0" class="rounded-2xl border border-blue-200 bg-blue-50/50 p-3.5">
+            <div v-if="selectedAddons.length > 0" class="rounded-2xl border border-blue-200 bg-blue-50/50 p-3.5 dark:border-blue-800 dark:bg-blue-950/40">
               <div class="mb-2 flex items-center justify-between">
-                <span class="text-xs font-bold text-blue-800 uppercase">Custom Upgrade Add-ons</span>
-                <span class="rounded-full bg-blue-100 px-2 py-0.5 text-[11px] font-semibold text-blue-700">
+                <span class="text-xs font-bold text-blue-800 uppercase dark:text-blue-300">Custom Upgrade Add-ons</span>
+                <span class="rounded-full bg-blue-100 px-2 py-0.5 text-[11px] font-semibold text-blue-700 dark:bg-blue-900 dark:text-blue-200">
                   Quote on Enquiry
                 </span>
               </div>
@@ -359,7 +359,7 @@ const mailtoBookingUrl = computed(() => {
                 <span
                   v-for="addon in selectedAddons"
                   :key="addon.id"
-                  class="inline-flex items-center gap-1.5 rounded-lg bg-white px-2.5 py-1 text-xs font-medium text-slate-800 shadow-2xs ring-1 ring-slate-200"
+                  class="inline-flex items-center gap-1.5 rounded-lg bg-white px-2.5 py-1 text-xs font-medium text-slate-800 shadow-2xs ring-1 ring-slate-200 dark:bg-slate-800 dark:text-slate-100 dark:ring-slate-700"
                 >
                   {{ addon.name }}
                   <button type="button" @click="removeAddon(addon.id)" class="text-slate-400 hover:text-red-600">×</button>
@@ -369,34 +369,34 @@ const mailtoBookingUrl = computed(() => {
 
             <!-- Step 2: Vehicle Details -->
             <div>
-              <label class="mb-2.5 block text-xs font-bold tracking-wider text-slate-500 uppercase">
+              <label class="mb-2.5 block text-xs font-bold tracking-wider text-slate-500 uppercase dark:text-slate-400">
                 2. Your Vehicle Details
               </label>
               <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
                 <div>
-                  <span class="mb-1 block text-xs font-medium text-slate-600">Brand</span>
+                  <span class="mb-1 block text-xs font-medium text-slate-600 dark:text-slate-400">Brand</span>
                   <select
                     v-model="carBrand"
-                    class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm font-medium text-slate-800 outline-hidden focus:border-blue-600 focus:ring-2 focus:ring-blue-100"
+                    class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm font-medium text-slate-800 outline-hidden focus:border-blue-600 focus:ring-2 focus:ring-blue-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
                   >
                     <option v-for="b in CAR_BRANDS" :key="b.name" :value="b.name">{{ b.name }}</option>
                   </select>
                 </div>
                 <div>
-                  <span class="mb-1 block text-xs font-medium text-slate-600">Model</span>
+                  <span class="mb-1 block text-xs font-medium text-slate-600 dark:text-slate-400">Model</span>
                   <select
                     v-model="carModel"
-                    class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm font-medium text-slate-800 outline-hidden focus:border-blue-600 focus:ring-2 focus:ring-blue-100"
+                    class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm font-medium text-slate-800 outline-hidden focus:border-blue-600 focus:ring-2 focus:ring-blue-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
                   >
                     <option v-for="m in availableModels" :key="m" :value="m">{{ m }}</option>
                     <option value="Other Model">Other Model</option>
                   </select>
                 </div>
                 <div>
-                  <span class="mb-1 block text-xs font-medium text-slate-600">Fuel Type</span>
+                  <span class="mb-1 block text-xs font-medium text-slate-600 dark:text-slate-400">Fuel Type</span>
                   <select
                     v-model="fuelType"
-                    class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm font-medium text-slate-800 outline-hidden focus:border-blue-600 focus:ring-2 focus:ring-blue-100"
+                    class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm font-medium text-slate-800 outline-hidden focus:border-blue-600 focus:ring-2 focus:ring-blue-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
                   >
                     <option v-for="f in fuelTypes" :key="f" :value="f">{{ f }}</option>
                   </select>
@@ -407,15 +407,17 @@ const mailtoBookingUrl = computed(() => {
                   v-model="regNumber"
                   type="text"
                   placeholder="Vehicle Reg. No (e.g. RJ 07 CA 1962) - Optional"
-                  class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm text-slate-800 placeholder:text-slate-400 outline-hidden focus:border-blue-600 focus:ring-2 focus:ring-blue-100"
+                  class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm text-slate-800 placeholder:text-slate-400 outline-hidden focus:border-blue-600 focus:ring-2 focus:ring-blue-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
                 />
-                <div class="grid grid-cols-2 gap-2 rounded-xl bg-slate-100 p-1">
+                <div class="grid grid-cols-2 gap-2 rounded-xl bg-slate-100 p-1 dark:bg-slate-800">
                   <button
                     type="button"
                     @click="visitMode = 'workshop'"
                     :class="[
                       'rounded-lg py-2 text-xs font-semibold transition',
-                      visitMode === 'workshop' ? 'bg-white text-blue-600 shadow-xs' : 'text-slate-600'
+                      visitMode === 'workshop'
+                        ? 'bg-white text-blue-600 shadow-xs dark:bg-slate-700 dark:text-blue-300'
+                        : 'text-slate-600 dark:text-slate-300'
                     ]"
                   >
                     Workshop Visit
@@ -425,7 +427,9 @@ const mailtoBookingUrl = computed(() => {
                     @click="visitMode = 'pickup'"
                     :class="[
                       'rounded-lg py-2 text-xs font-semibold transition',
-                      visitMode === 'pickup' ? 'bg-white text-blue-600 shadow-xs' : 'text-slate-600'
+                      visitMode === 'pickup'
+                        ? 'bg-white text-blue-600 shadow-xs dark:bg-slate-700 dark:text-blue-300'
+                        : 'text-slate-600 dark:text-slate-300'
                     ]"
                   >
                     Pickup &amp; Drop
@@ -434,13 +438,15 @@ const mailtoBookingUrl = computed(() => {
               </div>
 
               <!-- Insurance Claim Support Toggle -->
-              <div class="mt-3 grid grid-cols-2 gap-2 rounded-xl bg-slate-100 p-1">
+              <div class="mt-3 grid grid-cols-2 gap-2 rounded-xl bg-slate-100 p-1 dark:bg-slate-800">
                 <button
                   type="button"
                   @click="claimMode = 'self'"
                   :class="[
                     'rounded-lg py-2 text-xs font-semibold transition',
-                    claimMode === 'self' ? 'bg-white text-blue-600 shadow-xs' : 'text-slate-600'
+                    claimMode === 'self'
+                      ? 'bg-white text-blue-600 shadow-xs dark:bg-slate-700 dark:text-blue-300'
+                      : 'text-slate-600 dark:text-slate-300'
                   ]"
                 >
                   Standard Service Enquiry
@@ -450,27 +456,29 @@ const mailtoBookingUrl = computed(() => {
                   @click="claimMode = 'insurance'"
                   :class="[
                     'rounded-lg py-2 text-xs font-semibold transition',
-                    claimMode === 'insurance' ? 'bg-white text-emerald-700 shadow-xs' : 'text-slate-600'
+                    claimMode === 'insurance'
+                      ? 'bg-white text-emerald-700 shadow-xs dark:bg-slate-700 dark:text-emerald-300'
+                      : 'text-slate-600 dark:text-slate-300'
                   ]"
                 >
                   Through Insurance Claim
                 </button>
               </div>
-              <p v-if="claimMode === 'insurance'" class="mt-2 rounded-xl bg-emerald-50 px-3 py-2 text-[11px] font-medium text-emerald-700">
+              <p v-if="claimMode === 'insurance'" class="mt-2 rounded-xl bg-emerald-50 px-3 py-2 text-[11px] font-medium text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">
                 Insurance Claim Support: We assist with estimates, surveyor inspection &amp; paperwork so your claim passes easily.
               </p>
             </div>
 
             <!-- Step 3: Date & Slot -->
             <div>
-              <label class="mb-2.5 block text-xs font-bold tracking-wider text-slate-500 uppercase">
+              <label class="mb-2.5 block text-xs font-bold tracking-wider text-slate-500 uppercase dark:text-slate-400">
                 3. Preferred Date &amp; Time Slot
               </label>
               <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
                 <input
                   v-model="preferredDate"
                   type="date"
-                  class="rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm font-medium text-slate-800 outline-hidden focus:border-blue-600 focus:ring-2 focus:ring-blue-100"
+                  class="rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm font-medium text-slate-800 outline-hidden focus:border-blue-600 focus:ring-2 focus:ring-blue-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
                 />
                 <div class="flex flex-wrap gap-1.5 sm:col-span-2">
                   <button
@@ -482,7 +490,7 @@ const mailtoBookingUrl = computed(() => {
                       'rounded-xl border px-3 py-2 text-xs font-semibold transition',
                       preferredSlot === slot.time
                         ? 'border-blue-600 bg-blue-600 text-white'
-                        : 'border-slate-200 bg-white text-slate-700 hover:border-blue-300'
+                        : 'border-slate-200 bg-white text-slate-700 hover:border-blue-300 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:border-blue-500'
                     ]"
                   >
                     {{ slot.time }}
@@ -493,11 +501,11 @@ const mailtoBookingUrl = computed(() => {
           </div>
 
           <!-- Right 5 Cols: Customer Info + Enquiry Summary -->
-          <div class="flex flex-col justify-between border-t border-slate-100 bg-slate-50 p-5 sm:p-7 lg:col-span-5 lg:border-t-0 lg:border-l">
+          <div class="flex flex-col justify-between border-t border-slate-100 bg-slate-50 p-5 dark:border-slate-800 dark:bg-slate-950/60 sm:p-7 lg:col-span-5 lg:border-t-0 lg:border-l">
             <div class="space-y-4">
               <div>
-                <h4 class="font-display text-base font-bold text-slate-900">4. Contact &amp; Enquiry Summary</h4>
-                <p class="mt-0.5 text-xs text-slate-500">
+                <h4 class="font-display text-base font-bold text-slate-900 dark:text-white">4. Contact &amp; Enquiry Summary</h4>
+                <p class="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
                   Our workshop advisor will inspect and share an upfront quote.
                 </p>
               </div>
@@ -507,23 +515,23 @@ const mailtoBookingUrl = computed(() => {
                   v-model="customerName"
                   type="text"
                   placeholder="Your Full Name *"
-                  class="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 outline-hidden focus:border-blue-600 focus:ring-2 focus:ring-blue-100"
+                  class="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 outline-hidden focus:border-blue-600 focus:ring-2 focus:ring-blue-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
                 />
                 <input
                   v-model="customerPhone"
                   type="tel"
                   placeholder="Mobile / WhatsApp Number (10 digits) *"
-                  class="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 outline-hidden focus:border-blue-600 focus:ring-2 focus:ring-blue-100"
+                  class="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 outline-hidden focus:border-blue-600 focus:ring-2 focus:ring-blue-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
                 />
                 <textarea
                   v-model="notes"
                   rows="2"
                   placeholder="Any specific concern? (e.g. engine knock, vintage rebuild, ceramic coat...)"
-                  class="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm text-slate-900 placeholder:text-slate-400 outline-hidden focus:border-blue-600 focus:ring-2 focus:ring-blue-100"
+                  class="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm text-slate-900 placeholder:text-slate-400 outline-hidden focus:border-blue-600 focus:ring-2 focus:ring-blue-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
                 />
               </div>
 
-              <div class="rounded-2xl border border-slate-200 bg-white p-4">
+              <div class="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
                 <div class="mb-2 text-xs font-bold tracking-wider text-slate-400 uppercase">
                   Selected Services
                 </div>
@@ -531,34 +539,34 @@ const mailtoBookingUrl = computed(() => {
                   <div
                     v-for="srv in selectedServicesList"
                     :key="srv.id"
-                    class="flex items-center justify-between text-slate-700"
+                    class="flex items-center justify-between text-slate-700 dark:text-slate-200"
                   >
                     <span class="truncate pr-2">{{ srv.name }}</span>
-                    <span class="shrink-0 font-semibold text-blue-600">Enquiry</span>
+                    <span class="shrink-0 font-semibold text-blue-600 dark:text-blue-400">Enquiry</span>
                   </div>
                   <div
                     v-for="addon in selectedAddons"
                     :key="addon.id"
-                    class="flex items-center justify-between text-slate-700"
+                    class="flex items-center justify-between text-slate-700 dark:text-slate-200"
                   >
                     <span class="truncate pr-2">+ {{ addon.name }}</span>
-                    <span class="shrink-0 font-semibold text-blue-600">Enquiry</span>
+                    <span class="shrink-0 font-semibold text-blue-600 dark:text-blue-400">Enquiry</span>
                   </div>
                 </div>
-                <div class="mt-3 flex items-center justify-between border-t border-slate-100 pt-3">
+                <div class="mt-3 flex items-center justify-between border-t border-slate-100 pt-3 dark:border-slate-800">
                   <div>
-                    <div class="text-xs text-slate-500">Pricing</div>
-                    <div class="text-[11px] font-medium text-emerald-600">
+                    <div class="text-xs text-slate-500 dark:text-slate-400">Pricing</div>
+                    <div class="text-[11px] font-medium text-emerald-600 dark:text-emerald-400">
                       {{ visitMode === 'pickup' ? 'Free Bikaner Pickup Included' : 'Jaipur Road Priority Bay' }}
                     </div>
                   </div>
-                  <div class="font-display text-lg font-extrabold text-blue-600">
+                  <div class="font-display text-lg font-extrabold text-blue-600 dark:text-blue-400">
                     Quote on Enquiry
                   </div>
                 </div>
               </div>
 
-              <p v-if="formError" class="rounded-lg bg-red-50 px-3 py-2 text-xs font-medium text-red-600">
+              <p v-if="formError" class="rounded-lg bg-red-50 px-3 py-2 text-xs font-medium text-red-600 dark:bg-red-950/60 dark:text-red-300">
                 {{ formError }}
               </p>
             </div>
@@ -572,7 +580,7 @@ const mailtoBookingUrl = computed(() => {
               >
                 {{ isSubmitting ? 'Saving Enquiry...' : 'Submit Enquiry & Reserve Slot →' }}
               </button>
-              <div class="flex items-center justify-center gap-4 text-[11px] text-slate-500">
+              <div class="flex items-center justify-center gap-4 text-[11px] text-slate-500 dark:text-slate-400">
                 <span>Call: {{ BUSINESS_INFO.phonePrimary }}</span>
                 <span>•</span>
                 <span>Alt: {{ BUSINESS_INFO.phoneSecondary }}</span>

@@ -36,12 +36,12 @@ export default function BrandCategorySplit({ onSelectBrand, onSelectService }) {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-6 lg:grid-cols-12">
           {/* Left Panel: Browse by Brand with real brand logos */}
-          <div className="min-w-0 rounded-3xl border border-slate-200/90 bg-slate-50/80 p-6 sm:p-8 lg:col-span-6">
+          <div className="min-w-0 rounded-3xl border border-slate-200/90 bg-slate-50/80 p-6 dark:border-slate-800 dark:bg-slate-900/90 sm:p-8 lg:col-span-6">
             <div>
-              <h2 className="font-display text-xl font-extrabold text-slate-900 sm:text-2xl">
+              <h2 className="font-display text-xl font-extrabold text-slate-900 dark:text-white sm:text-2xl">
                 Cars &amp; Brands We Service
               </h2>
-              <p className="mt-1 text-xs text-slate-500 sm:text-sm">
+              <p className="mt-1 text-xs text-slate-500 dark:text-slate-400 sm:text-sm">
                 Tap any manufacturer to enquire for brand-specific scanning, repairs &amp; care.
               </p>
             </div>
@@ -52,12 +52,12 @@ export default function BrandCategorySplit({ onSelectBrand, onSelectService }) {
                   key={brand.name}
                   type="button"
                   onClick={() => onSelectBrand(brand.name)}
-                  className="group flex flex-col items-center justify-center rounded-2xl border border-slate-200/80 bg-white p-3.5 text-center transition hover:-translate-y-0.5 hover:border-blue-300 hover:shadow-sm"
+                  className="group flex flex-col items-center justify-center rounded-2xl border border-slate-200/80 bg-white p-3.5 text-center transition hover:-translate-y-0.5 hover:border-blue-300 hover:shadow-sm dark:border-slate-800 dark:bg-slate-800/80 dark:hover:border-blue-500"
                 >
-                  <div className="flex h-12 w-12 items-center justify-center rounded-full bg-slate-50 ring-1 ring-slate-200/80 transition group-hover:scale-105 group-hover:bg-blue-50/60 group-hover:ring-blue-200">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-full bg-slate-50 ring-1 ring-slate-200/80 transition group-hover:scale-105 group-hover:bg-blue-50/60 group-hover:ring-blue-200 dark:bg-white">
                     <BrandLogo brandName={brand.name} />
                   </div>
-                  <span className="mt-2 w-full truncate text-xs font-bold text-slate-700 group-hover:text-[#1652E8]">
+                  <span className="mt-2 w-full truncate text-xs font-bold text-slate-700 group-hover:text-[#1652E8] dark:text-slate-200 dark:group-hover:text-blue-400">
                     {brand.name}
                   </span>
                 </button>

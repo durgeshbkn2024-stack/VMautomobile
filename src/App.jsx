@@ -20,6 +20,34 @@ export default function App() {
   const [detailService, setDetailService] = useState(null)
   const [drawerOpen, setDrawerOpen] = useState(false)
 
+  const [theme, setTheme] = useState(() => {
+    try {
+      const stored = localStorage.getItem('vm_theme')
+      if (stored === 'dark' || stored === 'light') return stored
+      return 'light'
+    } catch {
+      return 'light'
+    }
+  })
+
+  useEffect(() => {
+    const root = document.documentElement
+    if (theme === 'dark') {
+      root.classList.add('dark')
+    } else {
+      root.classList.remove('dark')
+    }
+    try {
+      localStorage.setItem('vm_theme', theme)
+    } catch {
+      // Ignore storage errors in private mode
+    }
+  }, [theme])
+
+  const toggleTheme = () => {
+    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))
+  }
+
   const [bookingState, setBookingState] = useState({
     isOpen: false,
     initialPreset: null
@@ -76,8 +104,10 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen w-full overflow-x-clip bg-white text-slate-900">
+    <div className="min-h-screen w-full overflow-x-clip bg-white text-slate-900 transition-colors duration-200 dark:bg-slate-950 dark:text-slate-100">
       <Navbar
+        theme={theme}
+        onToggleTheme={toggleTheme}
         savedCount={savedIds.length}
         bookingsCount={bookings.length}
         onOpenSaved={() => setDrawerOpen(true)}
@@ -152,21 +182,21 @@ export default function App() {
       />
 
       {/* Mobile Sticky Bottom Quick-Action Bar */}
-      <div className="fixed right-0 bottom-0 left-0 z-40 grid grid-cols-3 border-t border-slate-200 bg-white/95 p-2 shadow-lg backdrop-blur-md md:hidden">
+      <div className="fixed right-0 bottom-0 left-0 z-40 grid grid-cols-3 border-t border-slate-200 bg-white/95 p-2 shadow-lg backdrop-blur-md dark:border-slate-800 dark:bg-slate-900/95 md:hidden">
         <a
           href={`tel:${BUSINESS_INFO.phonePrimary}`}
-          className="flex items-center justify-center gap-1.5 rounded-xl py-2.5 text-xs font-bold text-slate-800"
+          className="flex items-center justify-center gap-1.5 rounded-xl py-2.5 text-xs font-bold text-slate-800 dark:text-slate-100"
         >
-          <Phone className="h-4 w-4 text-[#1652E8]" />
+          <Phone className="h-4 w-4 text-[#1652E8] dark:text-blue-400" />
           <span>Call Now</span>
         </a>
         <a
           href={`https://wa.me/91${BUSINESS_INFO.whatsapp}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex items-center justify-center gap-1.5 rounded-xl py-2.5 text-xs font-bold text-emerald-700"
+          className="flex items-center justify-center gap-1.5 rounded-xl py-2.5 text-xs font-bold text-emerald-700 dark:text-emerald-400"
         >
-          <MessageCircle className="h-4 w-4 text-emerald-600" />
+          <MessageCircle className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
           <span>WhatsApp</span>
         </a>
         <button
